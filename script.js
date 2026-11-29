@@ -48,12 +48,12 @@ function initStickyCta() {
 
 // Checkout Modal Logic
 const tiers = {
-    '1month': { price: 39, label: 'Ultimate Habit Tracker (1 Month Access)' },
+    '1month': { price: 49, label: 'Ultimate Habit Tracker (1 Month Access)' },
     '6months': { price: 99, label: 'Ultimate Habit Tracker (6 Months Access)' },
-    'lifetime': { price: 149, label: 'Ultimate Habit Tracker (Lifetime Access)' }
+    'lifetime': { price: 199, label: 'Ultimate Habit Tracker (Lifetime Access)' }
 };
 
-let currentBasePrice = 149;
+let currentBasePrice = 199;
 let currentBaseLabel = 'Ultimate Habit Tracker (Lifetime Access)';
 
 function openCheckoutModal(event) {
@@ -69,7 +69,7 @@ function closeCheckoutModal() {
 
 function selectTier(tierId) {
     document.querySelectorAll('.tier-card').forEach(card => card.classList.remove('selected'));
-    
+
     const selectedCard = document.querySelector(`input#tier-${tierId}`).closest('.tier-card');
     selectedCard.classList.add('selected');
     document.getElementById(`tier-${tierId}`).checked = true;
@@ -85,13 +85,13 @@ function selectTier(tierId) {
 
 function handleCheckout(event) {
     event.preventDefault();
-    
+
     // Hide first checkout modal
     document.getElementById("checkoutModal").style.display = "none";
-    
+
     // Show upsell modal
     document.getElementById("upsellModal").style.display = "block";
-    
+
     // Setup initial values for upsell
     updateUpsellTotal();
 }
@@ -105,14 +105,14 @@ function updateUpsellTotal() {
     const checkboxes = document.querySelectorAll('.upsell-checkbox');
     let additionalTotal = 0;
     let addedItemsHtml = '';
-    
+
     checkboxes.forEach((cb) => {
         if (cb.checked) {
             const card = cb.closest('.upsell-card');
             const price = parseInt(card.dataset.price);
             const title = card.querySelector('.upsell-title').textContent;
             additionalTotal += price;
-            
+
             addedItemsHtml += `
                 <div class="summary-row" style="margin-top: 8px;">
                     <span class="product-name" style="color: #666; font-size: 12px;">+ ${title}</span>
@@ -124,19 +124,69 @@ function updateUpsellTotal() {
 
     document.getElementById('upsellBaseProduct').textContent = currentBaseLabel;
     document.getElementById('upsellBasePrice').textContent = `₹${currentBasePrice}`;
-    
+
     document.getElementById('upsellAddedItems').innerHTML = addedItemsHtml;
-    
+
     const total = currentBasePrice + additionalTotal;
     document.getElementById('upsellTotalPrice').textContent = `₹${total}`;
 }
 
+const RAZORPAY_KEY_ID = "rzp_live_U5yWER52pHa74H";
+
+function getSelectedTotalAmount() {
+    const checkboxes = document.querySelectorAll('.upsell-checkbox');
+    let additionalTotal = 0;
+    checkboxes.forEach((cb) => {
+        if (cb.checked) {
+            const card = cb.closest('.upsell-card');
+            additionalTotal += parseInt(card.dataset.price, 10) || 0;
+        }
+    });
+    return currentBasePrice + additionalTotal;
+}
+
 function finalCheckout() {
-    // Hide upsell modal
-    document.getElementById("upsellModal").style.display = "none";
-    
-    // Show scanner modal
-    document.getElementById("scannerModal").style.display = "block";
+    if (typeof Razorpay === "undefined") {
+        alert("Razorpay SDK failed to load. Please check your internet connection and try again.");
+        return;
+    }
+
+    const totalAmount = getSelectedTotalAmount();
+    const customerEmail = (document.getElementById("customerEmail")?.value || "").trim();
+    const customerPhone = (document.getElementById("customerPhone")?.value || "").trim();
+
+    const options = {
+        key: RAZORPAY_KEY_ID,
+        amount: totalAmount * 100, // Amount in paise
+        currency: "INR",
+        name: "Ultimate Habit Tracker",
+        description: currentBaseLabel,
+        prefill: {
+            email: customerEmail,
+            contact: customerPhone
+        },
+        theme: {
+            color: "#4c1d95"
+        },
+        handler: function (response) {
+            document.getElementById("upsellModal").style.display = "none";
+            document.getElementById("checkoutModal").style.display = "none";
+            document.body.style.overflow = "auto";
+
+            const paymentId = response && response.razorpay_payment_id ? response.razorpay_payment_id : "";
+            setTimeout(() => {
+                window.location.href = paymentId
+                    ? `thank-you.html?razorpay_payment_id=${encodeURIComponent(paymentId)}`
+                    : "thank-you.html";
+            }, 2000);
+        }
+    };
+
+    const rzp = new Razorpay(options);
+    rzp.on("payment.failed", function (response) {
+        alert("Payment failed: " + (response.error && response.error.description ? response.error.description : "Please try again."));
+    });
+    rzp.open();
 }
 
 function closeScannerModal() {
