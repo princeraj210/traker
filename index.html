@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Habit Tracker | Turn Your Life Into A Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+    <main class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge-container">
+                    <span class="badge">Works With Microsoft Excel & Google Sheets</span>
+                </div>
+                
+                <h1 class="hero-headline">
+                    Turn your life<br />
+                    <span class="text-italic highlight-text">into a game.</span>
+                </h1>
+                
+                <p class="hero-subheadline">
+                    A simple habit tracker that helps you stay consistent and see real progress.
+                </p>
+                
+                <div class="hero-visual">
+                    <div class="visual-wrapper">
+                        <video autoplay loop muted playsinline class="hero-gif">
+                            <source src="asset/habit_traker.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+                
+                <div class="benefits-container">
+                    <ul class="benefits-list">
+                        <li><span class="check-icon">✔</span> One-time purchase</li>
+                        <li><span class="check-icon">✔</span> No subscriptions</li>
+                        <li><span class="check-icon">✔</span> Editable anytime</li>
+                        <li><span class="check-icon">✔</span> Lifetime access</li>
+                    </ul>
+                </div>
+                
+                <div class="cta-container">
+                    <a href="#" class="btn btn-primary" onclick="openCheckoutModal(event)">
+                        Download Habit Tracker
+                    </a>
+                    <p class="cta-subtext">Instant download • One-time payment</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="problem-section">
+        <div class="container">
+            <h2 class="section-headline">Why staying consistent feels impossible?</h2>
+            <p class="section-subtext">
+                You don't fail at habits because you're lazy.<br />
+                You fail because progress is hard to see.
+            </p>
+            
+            <ul class="problem-list">
+                <li class="problem-item">
+                    <span class="cross-icon">✕</span>
+                    You start strong, then miss one day
+                </li>
+                <li class="problem-item">
+                    <span class="cross-icon">✕</span>
+                    Tracking stops, motivation fades
+                </li>
+                <li class="problem-item">
+                    <span class="cross-icon">✕</span>
+                    Progress disappears, habits feel pointless
+                </li>
+            </ul>
+            
+            <div class="quote-container">
+                <blockquote class="problem-quote">
+                    "You do not rise to the level of your goals.<br />
+                    You fall to the level of your systems."
+                </blockquote>
+                <cite class="quote-author">— James Clear, Atomic Habits</cite>
+            </div>
+            
+            <p class="solution-intro">THAT'S WHY SYSTEMS MATTER MORE THAN MOTIVATION.</p>
+            
+            <h3 class="solution-headline">
+                This habit tracker makes progress visible —<br />so consistency becomes easier.
+            </h3>
+            
+            <p class="heres-how-text">Here's how</p>
+            <div class="slider-instruction">
+                <span>SWIPE TO EXPLORE</span>
+                <span class="arrow-anim">→</span>
+            </div>
+
+            <div class="slider-container">
+                <div class="slide-item">
+                    <p class="slide-caption">All Your Habits<br />in One Dashboard.</p>
+                    <img src="asset/image.png" alt="Feature 1" class="slide-image" />
+                </div>
+                <div class="slide-item">
+                    <p class="slide-caption">Every checkmark<br />builds momentum.</p>
+                    <img src="asset/image copy.png" alt="Feature 2" class="slide-image" />
+                </div>
+                <div class="slide-item">
+                    <p class="slide-caption">See progress grow<br />day by day.</p>
+                    <img src="asset/image copy 2.png" alt="Feature 3" class="slide-image" />
+                </div>
+                <div class="slide-item">
+                    <p class="slide-caption">View Summary of<br />Your Progress.</p>
+                    <img src="asset/image copy 3.png" alt="Feature 4" class="slide-image" />
+                </div>
+                <div class="slide-spacer"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="container">
+            <h2 class="solution-headline" style="margin-bottom: 40px;">
+                Everything you need to<br />stay consistent
+            </h2>
+
+            <ul class="problem-list">
+                <li class="problem-item">
+                    <span class="check-circle-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    Daily Habit Tracking
+                </li>
+                <li class="problem-item">
+                    <span class="check-circle-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    Automated Progress Charts
+                </li>
+                <li class="problem-item">
+                    <span class="check-circle-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    Weekly & Monthly View
+                </li>
+                <li class="problem-item">
+                    <span class="check-circle-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    Add Upto 99 Habits
+                </li>
+                <li class="problem-item">
+                    <span class="check-circle-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    Automatic Streaks
+                </li>
+                <li class="problem-item">
+                    <span class="check-circle-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    Works with Google Sheets & Excel
+                </li>
+                <li class="problem-item">
+                    <span class="check-circle-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    Editable Offline
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="reviews-section">
+        <div class="container">
+            <h2 class="section-headline">What our users say</h2>
+            
+            <div class="reviews-slider">
+                <div class="review-card">
+                    <div class="review-content">
+                        As a college student, my routine was very messy. After using this tracker, I finally have a clear view of my study hours, screen time and health habits. It keeps me honest and consistent.
+                    </div>
+                    <div class="review-author">Prem Patel</div>
+                </div>
+                
+                <div class="review-card">
+                    <div class="review-content">
+                        Using this habit tracker for the last 2 months has completely changed how I look at my day. The visual charts and weekly breakdowns make it so easy to see where I am slacking and where I am improving.
+                    </div>
+                    <div class="review-author">Sneha Malgaonkar</div>
+                </div>
+            </div>
+            
+            <div class="review-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta-section">
+        <div class="container">
+            <h2 class="final-headline">Ready to stay consistent?</h2>
+            <p class="final-subheadline">Download the habit tracker and start in under 2 minutes.</p>
+            
+            <a href="#" class="btn btn-primary final-btn" onclick="openCheckoutModal(event)">
+                <span class="sticky-main-text">Download Now</span>
+                <span class="sticky-micro-text">INSTANT ACCESS</span>
+            </a>
+        </div>
+    </section>
+    
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-headline">Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Is this a one-time payment?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes. You pay once and get lifetime access. No subscriptions.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What happens after I purchase?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>The downloads page opens after payment. You can also visit it any time to get your files.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Does this work on mobile?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes. You can use it on mobile and desktop using Google Sheets or Excel.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Can I use this offline?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes. You can use this offline using Microsoft Excel.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Can I edit or customize the habits?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes. You can add, remove, or edit habits anytime.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What if I need help?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <p>You can reach out to our support email and we will be happy to help.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">Downloads</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Terms and Conditions</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Refund Policy</a>
+            </div>
+            <p class="copyright">© 2026 TrackkarStore. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <div class="sticky-cta">
+        <div class="container">
+            <a href="#" class="btn btn-primary sticky-btn" onclick="openCheckoutModal(event)">
+                <span class="sticky-main-text">Download Now</span>
+                <span class="sticky-micro-text">INSTANT ACCESS</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="checkout-modal">
+        <div class="checkout-modal-content">
+            <span class="checkout-modal-close" onclick="closeCheckoutModal()">&times;</span>
+            <h2 id="modalHeader">Complete Your Purchase</h2>
+            <p class="checkout-modal-subtext" id="modalSubtext">Enter your email address for checkout.</p>
+            
+            <form id="checkoutForm" onsubmit="handleCheckout(event)">
+                <div class="checkout-scrollable-content">
+                    <div id="checkoutStep1">
+                        <div class="checkout-form-group">
+                            <input type="email" id="customerEmail" name="email" required placeholder="Email Address *" class="checkout-input" />
+                        </div>
+                        <div class="checkout-form-group">
+                            <div class="phone-input-wrapper">
+                                <span class="phone-prefix">+91</span>
+                                <input type="tel" id="customerPhone" name="phone" required placeholder="Phone number *" class="checkout-input-noborder" />
+                            </div>
+                        </div>
+
+                        <div class="tier-container">
+                            <!-- 1 Month Tier -->
+                            <div class="tier-card" onclick="selectTier('1month')">
+                                <input type="radio" name="tier" id="tier-1month" class="tier-radio" value="39">
+                                <div class="tier-info">
+                                    <span class="tier-name">1 Month Access</span>
+                                </div>
+                                <div class="tier-price-wrapper">
+                                    <span class="tier-price">₹39</span>
+                                </div>
+                            </div>
+
+                            <!-- 6 Months Tier -->
+                            <div class="tier-card" onclick="selectTier('6months')">
+                                <input type="radio" name="tier" id="tier-6months" class="tier-radio" value="99">
+                                <div class="tier-info">
+                                    <span class="tier-name">6 Months Access</span>
+                                </div>
+                                <div class="tier-price-wrapper">
+                                    <span class="tier-price">₹99</span>
+                                </div>
+                            </div>
+
+                            <!-- Lifetime Tier (Default) -->
+                            <div class="tier-card full-width selected" onclick="selectTier('lifetime')">
+                                <div class="tier-badge" style="background: #10b981;">Best Value</div>
+                                <input type="radio" name="tier" id="tier-lifetime" class="tier-radio" value="149" checked>
+                                <div class="tier-info">
+                                    <span class="tier-name">Lifetime Access</span>
+                                    <div class="tier-gift">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>
+                                        Includes Goal Planner + Weight Loss Tracker
+                                    </div>
+                                </div>
+                                <div class="tier-price-wrapper">
+                                    <span class="tier-price">₹149</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <div class="checkout-footer">
+                <div class="checkout-summary" id="checkoutSummary">
+                    <div class="summary-row">
+                        <span class="product-name" id="selectedTierLabel">Ultimate Habit Tracker (Lifetime Access)</span>
+                        <span id="summaryPrice">₹149</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="totalPrice">₹149</span>
+                    </div>
+                </div>
+
+                <div class="razorpay-btn-wrapper">
+                    <form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U5sbI879oSo0G5" async> </script> </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upsell Modal -->
+    <div id="upsellModal" class="checkout-modal">
+        <div class="checkout-modal-content upsell-modal-content">
+            <span class="checkout-modal-close" onclick="closeUpsellModal()">&times;</span>
+            <h2 class="upsell-header">Personalize Your Order</h2>
+            <p class="upsell-subtext">Recommended for you</p>
+            
+            <div class="upsell-items">
+                <!-- Item 1 -->
+                <div class="upsell-card" data-price="99" data-id="expense-tracker">
+                    <div class="upsell-card-top">
+                        <img src="asset/image.png" alt="Expense Tracker" class="upsell-img">
+                        <div class="upsell-info">
+                            <h3 class="upsell-title">Ultimate Expense Tracker & Budget Planner</h3>
+                            <div class="upsell-prices">
+                                <span class="upsell-price">₹99</span>
+                                <span class="upsell-old-price">₹299</span>
+                            </div>
+                        </div>
+                    </div>
+                    <label class="upsell-checkbox-container">
+                        <input type="checkbox" class="upsell-checkbox" onchange="updateUpsellTotal()">
+                        <span class="upsell-checkbox-label">Add to My Order</span>
+                    </label>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="upsell-card" data-price="99" data-id="workout-planner">
+                    <div class="upsell-card-top">
+                        <img src="asset/image copy.png" alt="Workout Planner" class="upsell-img">
+                        <div class="upsell-info">
+                            <h3 class="upsell-title">Ultimate Workout Planner & Gym Checklist</h3>
+                            <div class="upsell-prices">
+                                <span class="upsell-price">₹99</span>
+                                <span class="upsell-old-price">₹299</span>
+                            </div>
+                        </div>
+                    </div>
+                    <label class="upsell-checkbox-container">
+                        <input type="checkbox" class="upsell-checkbox" onchange="updateUpsellTotal()">
+                        <span class="upsell-checkbox-label">Add to My Order</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="checkout-summary" style="margin-top: 16px;">
+                <div class="summary-row">
+                    <span class="product-name" id="upsellBaseProduct">Ultimate Habit Tracker (Lifetime Access)</span>
+                    <span id="upsellBasePrice">₹149</span>
+                </div>
+                <div id="upsellAddedItems"></div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="upsellTotalPrice">₹149</span>
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-primary checkout-submit-btn" onclick="finalCheckout()">
+                Proceed to Payment
+            </button>
+        </div>
+    </div>
+
+    <!-- Scanner Modal -->
+    <div id="scannerModal" class="checkout-modal">
+        <div class="checkout-modal-content scanner-modal-content">
+            <span class="checkout-modal-close scanner-close" onclick="closeScannerModal()">&times;</span>
+            <h2 class="scanner-header">Scan & Pay</h2>
+            <p class="scanner-subtext">Scan the QR code using any UPI app</p>
+            
+            <div class="scanner-card">
+                <img src="asset/mediacut_scanner.jpeg" alt="UPI QR Code" class="scanner-img">
+            </div>
+
+            <p class="scanner-footer-text">
+                After payment, send the screenshot on<br>WhatsApp.
+            </p>
+
+            <a href="https://wa.me/918743895830?text=Hello%2C%20I%20have%20made%20the%20payment.%20Here%20is%20my%20screenshot." target="_blank" class="btn btn-success scanner-submit-btn">
+                💖 Send Payment Screenshot
+            </a>
+        </div>
+    </div>
+
+    <!-- Thank You Modal -->
+    <div id="thankYouModal" class="checkout-modal">
+        <div class="checkout-modal-content thankyou-modal-content">
+            <span class="checkout-modal-close" onclick="closeThankYouModal()">&times;</span>
+            <div class="thankyou-icon" aria-hidden="true">✓</div>
+            <h2 class="thankyou-header">Thank You for Your Purchase!</h2>
+            <p class="thankyou-subtext">Your payment was successful. You can download your PDF below.</p>
+            <p id="thankYouPaymentId" class="thankyou-payment-id" style="display: none;"></p>
+            <a href="asset/pdf-sample_0.pdf" download="pdf-sample_0.pdf" id="downloadPdfBtn" class="btn btn-primary checkout-submit-btn thankyou-download-btn">
+                Download Your PDF
+            </a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

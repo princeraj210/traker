@@ -1,0 +1,493 @@
+/* Modal Styles */
+.checkout-modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+}
+
+.checkout-modal-content {
+    background-color: #ffffff;
+    margin: 5% auto;
+    padding: 40px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+    animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.checkout-modal-close {
+    color: #aaa;
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+    line-height: 1;
+}
+
+.checkout-modal-close:hover {
+    color: #000;
+}
+
+.checkout-modal h2 {
+    margin: 0 0 8px 0;
+    font-size: 28px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.checkout-modal-subtext {
+    margin: 0 0 24px 0;
+    color: #666;
+    font-size: 15px;
+}
+
+.checkout-form-group {
+    margin-bottom: 20px;
+}
+
+.checkout-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+    font-family: "Outfit", sans-serif;
+    color: #333;
+}
+
+.checkout-input:focus {
+    outline: none;
+    border-color: #6366f1;
+}
+
+.phone-input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    width: 100%;
+    background: #fff;
+    transition: border-color 0.2s;
+    padding: 1px 0;
+}
+
+.phone-input-wrapper:focus-within {
+    border-color: #6366f1;
+}
+
+.phone-prefix {
+    padding-left: 16px;
+    padding-right: 12px;
+    color: #1a1a1a;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.checkout-input-noborder {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    padding: 13px 16px 13px 10px;
+    font-size: 16px;
+    font-family: "Outfit", sans-serif;
+    color: #333;
+    width: 100%;
+    background: transparent;
+}
+
+.checkout-submit-btn {
+    width: 100%;
+    margin-top: 24px;
+    padding: 18px;
+    font-size: 1.15rem;
+    background-color: #4A0E4E !important;
+    color: white !important;
+}
+
+.checkout-summary {
+    margin-top: 8px;
+    margin-bottom: 16px;
+    border-top: 1px solid #eee;
+    padding-top: 4px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #333;
+}
+
+.summary-row.total {
+    font-weight: 700;
+    font-size: 14px;
+    color: #000;
+    margin-bottom: 0;
+    border-top: 1px solid #eee;
+    padding-top: 12px;
+    margin-top: 12px;
+    align-items: center;
+}
+
+.tier-container {
+    margin-bottom: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.tier-card {
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #fff;
+    gap: 8px;
+}
+
+.tier-card.full-width {
+    grid-column: span 2;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 16px;
+}
+
+.tier-card.selected {
+    border-color: #6366f1;
+    background: #eef2ff;
+}
+
+.tier-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.tier-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.tier-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #6366f1;
+}
+
+.tier-badge {
+    position: absolute;
+    top: -10px;
+    left: 12px;
+    background: #6366f1;
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.tier-gift {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    color: #10b981;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.tier-gift svg {
+    width: 14px;
+    height: 14px;
+}
+
+.tier-radio {
+    display: none;
+}
+
+/* Upsell Modal Styles */
+.upsell-modal-content {
+    padding: 30px;
+}
+
+.upsell-header {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px !important;
+    text-align: center;
+    margin-bottom: 5px !important;
+}
+
+.upsell-subtext {
+    text-align: left;
+    font-size: 14px;
+    font-weight: 700;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.upsell-items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.upsell-card {
+    border: 1px dashed #6366f1;
+    border-radius: 12px;
+    background-color: #f8f9ff;
+    overflow: hidden;
+}
+
+.upsell-card-top {
+    display: flex;
+    padding: 16px;
+    gap: 16px;
+    align-items: center;
+}
+
+.upsell-img {
+    width: 90px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.upsell-info {
+    flex: 1;
+}
+
+.upsell-title {
+    font-family: "Outfit", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0 0 8px 0;
+    line-height: 1.3;
+}
+
+.upsell-prices {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.upsell-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.upsell-old-price {
+    font-size: 14px;
+    color: #999;
+    text-decoration: line-through;
+}
+
+.upsell-checkbox-container {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-top: 1px solid #f0f0f0;
+    cursor: pointer;
+    background: #fff;
+    border-radius: 0 0 12px 12px;
+    border: 1px solid #e0e0e0;
+    margin: 0 12px 12px 12px;
+    width: calc(100% - 24px);
+    box-sizing: border-box;
+    justify-content: flex-start;
+    gap: 12px;
+    transition: all 0.2s;
+}
+
+.upsell-checkbox-container:hover {
+    border-color: #6366f1;
+}
+
+.upsell-checkbox {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #6366f1;
+}
+
+.upsell-checkbox-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+/* Scanner Modal Styles */
+#scannerModal .checkout-modal-content.scanner-modal-content {
+    background-color: #0d1117;
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 400px;
+}
+
+.scanner-close {
+    color: #8b949e;
+}
+
+.scanner-close:hover {
+    color: #fff;
+}
+
+.scanner-header {
+    font-family: 'Outfit', sans-serif;
+    color: #ffffff;
+    font-size: 28px !important;
+    text-align: center;
+    margin-bottom: 8px !important;
+    font-weight: 800;
+}
+
+.scanner-subtext {
+    text-align: center;
+    color: #8b949e;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.scanner-card {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.scanner-img {
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.scanner-footer-text {
+    text-align: center;
+    color: #e6edf3;
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+.scanner-submit-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 16px;
+    background-color: #2ea043 !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.scanner-submit-btn:hover {
+    background-color: #2c974b !important;
+}
+
+/* Razorpay Button Wrapper */
+.razorpay-btn-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 16px;
+    min-height: 44px;
+}
+
+.razorpay-btn-wrapper form {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* Thank You Modal Styles */
+.thankyou-modal-content {
+    text-align: center;
+    padding: 40px 32px;
+    max-width: 440px;
+}
+
+.thankyou-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background-color: #10b981;
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.thankyou-header {
+    font-size: 24px !important;
+    margin-bottom: 10px !important;
+}
+
+.thankyou-subtext {
+    color: #555;
+    font-size: 15px;
+    margin: 0 0 16px 0;
+    line-height: 1.5;
+}
+
+.thankyou-payment-id {
+    background-color: #f3f4f6;
+    color: #374151;
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin: 0 0 20px 0;
+    word-break: break-all;
+}
+
+.thankyou-download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-sizing: border-box;
+}
